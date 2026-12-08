@@ -1,0 +1,273 @@
+style: shop-style.txt
+
+defaults:
+  size: 1024x1024
+  quality: low
+
+output_dir: shop-generated/
+
+# Logo overlay: applied in second pass via overlay_logo.py (uses images.edit API)
+logo_overlay:
+  file: ebpf_white.png
+
+characters:
+  worker-bee:
+    description: "Worker eBee — yellow/black stripes, semi-transparent wings, large oval eyes with blue undercurve"
+    refs:
+      - characters/astronaut-bee.png
+
+  ebpf-logo:
+    description: "The stained-glass bee logo shown in the reference image — reproduce it exactly as a brand mark on products"
+    refs:
+      - ebpf_white.png
+
+scenes:
+  product-photo:
+    description: "Clean product shot on white/light background, studio lighting"
+    prompt_prefix: >
+      Professional product photography, clean white background, soft studio lighting,
+      centered product, slight shadow underneath. The product is designed for eBees
+      (small cartoon bees with large oval eyes, semi-transparent wings, no mouth).
+      Cute, vibrant, appealing e-commerce style.
+      The product features the stained-glass bee logo from the reference image as a brand mark.
+    characters: [ebpf-logo]
+    size: 1024x1024
+
+  product-lifestyle:
+    description: "Product in use by an eBee character"
+    prompt_prefix: >
+      Lifestyle product photo with a cute eBee character (cartoon bee, large oval eyes,
+      semi-transparent wings, no mouth, two curved antennas) using or wearing the product.
+      Bright cheerful background, vibrant colors, e-commerce style.
+      The product features the stained-glass bee logo from the reference image as a brand mark.
+    characters: [worker-bee, ebpf-logo]
+    size: 1024x1024
+
+# Each panel = one product image
+panels:
+  - page: 1
+    scene: product-photo
+    prompt: "A tiny hexagonal honey jar with a cork stopper, hexagonal label with the bee logo from the reference on front, golden liquid inside, miniature bee-sized jar"
+
+  - page: 2
+    scene: product-photo
+    prompt: "A pair of bee-sized aviator goggles with amber-tinted lenses and adjustable elastic strap, sleek and sporty, small tag with the reference bee logo attached"
+
+  - page: 3
+    scene: product-photo
+    prompt: "A miniature bee backpack in bright orange with tiny buckles, reference bee logo patch on the front pocket, designed to strap between wings"
+
+  - page: 4
+    scene: product-photo
+    prompt: "A set of pollen collecting baskets in three sizes (small/medium/large), woven from golden fiber, stackable, each with a label featuring the reference bee logo"
+
+  - page: 5
+    scene: product-photo
+    prompt: "A bee-sized laptop sticker pack in clear packaging with hexagonal stickers featuring Kubernetes wheel logo, Helm logo, and a large hexagonal sticker with the reference bee logo in the center"
+
+  - page: 6
+    scene: product-lifestyle
+    prompt: "An eBee wearing a cozy knitted scarf in purple and gold stripes with a woven label showing the reference bee logo, looking warm and happy on a flower petal"
+
+  - page: 7
+    scene: product-photo
+    prompt: "A hexagonal ceramic mug with yellow rim and handle, white body with the reference bee logo on one side, 'kubectl get honey' printed in monospace font on the other side, bee-sized"
+
+  - page: 8
+    scene: product-photo
+    prompt: "A miniature tool belt with tiny wrenches, a soldering iron, and a multimeter, sized for a bee engineer, reference bee logo brand patch on the belt buckle"
+
+  - page: 9
+    scene: product-photo
+    prompt: "A bee-sized hammock made of fine silk threads, attachable between two flower stems, with a tiny light blue pillow featuring the reference bee logo"
+
+  - page: 10
+    scene: product-photo
+    prompt: "A propolis-based sunscreen bottle with a label featuring the reference bee logo, tiny squeeze bottle with flower cap, bee-sized"
+
+  - page: 11
+    scene: product-photo
+    prompt: "A bee-sized yoga mat rolled up with a carrying strap, honeycomb texture pattern in golden yellow, reference bee logo tag on the strap"
+
+  - page: 12
+    scene: product-photo
+    prompt: "A miniature bee sleeping bag shaped like a flower petal, soft pink and purple fabric, tiny zipper, reference bee logo label sewn on the edge"
+
+  - page: 13
+    scene: product-photo
+    prompt: "A set of three bee-sized notebooks with hexagonal covers in yellow, orange, and black, reference bee logo on each cover, spiral-bound"
+
+  - page: 14
+    scene: product-photo
+    prompt: "A bee-sized mechanical keyboard with hexagonal keycaps in yellow and black, USB-C cable, reference bee logo on the space bar keycap"
+
+  - page: 15
+    scene: product-photo
+    prompt: "A tiny bee raincoat in transparent yellow with hood and snap buttons, waterproof and wing-compatible, reference bee logo chest patch"
+
+  - page: 16
+    scene: product-photo
+    prompt: "A miniature bee water bottle in brushed steel with hexagonal cap, reference bee logo on the front, carabiner clip"
+
+  - page: 17
+    scene: product-photo
+    prompt: "A bee-sized skateboard with honeycomb grip tape, yellow wheels, underside features the reference bee logo"
+
+  - page: 18
+    scene: product-photo
+    prompt: "A tiny potted succulent in a hexagonal yellow ceramic pot with the reference bee logo on the front, miniature bee-scale desk plant"
+
+  - page: 19
+    scene: product-photo
+    prompt: "A bee-sized camping lantern shaped like a honeycomb cell, warm yellow LED glow, reference bee logo on the base"
+
+  - page: 20
+    scene: product-photo
+    prompt: "A miniature bee umbrella with yellow and black striped canopy, curved wooden handle, reference bee logo on the strap tag, compact folding design"
+
+  - page: 21
+    scene: product-lifestyle
+    prompt: "An eBee wearing a tiny bucket hat in yellow with the reference bee logo embroidered on the front, posing on a sunflower petal, summer vibes"
+
+  - page: 22
+    scene: product-lifestyle
+    prompt: "An eBee snuggled in a miniature bean bag chair shaped like a pollen grain, golden yellow fabric with reference bee logo tag, reading a tiny book"
+
+  - page: 23
+    scene: product-lifestyle
+    prompt: "An eBee wearing noise-canceling headphones in black and yellow with the reference bee logo on the ear cups, hovering in a cozy flower nook"
+
+  - page: 24
+    scene: product-lifestyle
+    prompt: "An eBee wearing a tiny hoodie in dark navy with the reference bee logo on the chest, hood up, looking cool perched on a circuit board"
+
+  - page: 25
+    scene: product-lifestyle
+    prompt: "An eBee riding a miniature scooter in yellow with reference bee logo on the deck plate, zipping along a flower stem highway"
+
+  - page: 26
+    scene: product-lifestyle
+    prompt: "An eBee wearing swimming goggles and a tiny inflatable ring shaped like a hexagon with reference bee logo, floating in a dewdrop pool"
+
+  - page: 27
+    scene: product-lifestyle
+    prompt: "An eBee wearing a tiny chef's apron in white with the reference bee logo, holding a miniature whisk, standing next to a honeycomb waffle iron"
+
+  - page: 28
+    scene: product-lifestyle
+    prompt: "An eBee sitting at a miniature desk with a tiny monitor showing code, wearing a small cape with the reference bee logo, developer superhero theme"
+
+  # Lifestyle shots using the manual/ product images as references
+  - page: 101
+    scene: product-lifestyle
+    prompt: "An eBee holding the hexagonal honey jar and drizzling golden honey onto a tiny pancake, sitting at a miniature breakfast table on a flower"
+    refs:
+      - shop-generated/manual/page_1.png
+
+  - page: 102
+    scene: product-lifestyle
+    prompt: "An eBee (black and yellow bee with large oval eyes, no mouth, semi-transparent wings, two antennas, small legs visible) wearing the aviator goggles, flying fast through the air with wings buzzing, wind-swept look, blue sky background"
+    refs:
+      - shop-generated/manual/page_2_low-2.png
+
+  - page: 103
+    scene: product-lifestyle
+    prompt: "An eBee wearing the orange backpack, hiking along a leaf trail with tiny walking stick, adventurous explorer pose"
+    refs:
+      - shop-generated/manual/page_3.png
+
+  - page: 104
+    scene: product-lifestyle
+    prompt: "An eBee collecting pollen into the golden baskets, surrounded by colorful flowers, busy and happy worker bee"
+    refs:
+      - shop-generated/manual/page_4.png
+
+  - page: 106
+    scene: product-lifestyle
+    prompt: "An eBee wearing the cozy knitted scarf, drinking from a tiny mug on a cold autumn leaf, warm breath visible"
+    refs:
+      - shop-generated/manual/page_6_low-2.png
+
+  - page: 107
+    scene: product-lifestyle
+    prompt: "An eBee sipping from the hexagonal mug at a tiny desk, relaxed morning vibe, steam rising from the cup"
+    refs:
+      - shop-generated/manual/page_7.png
+
+  - page: 108
+    scene: product-lifestyle
+    prompt: "An eBee wearing the tool belt, fixing a tiny circuit board with a soldering iron, focused engineer at work"
+    refs:
+      - shop-generated/manual/page_8.png
+
+  - page: 109
+    scene: product-lifestyle
+    prompt: "An eBee napping peacefully in the hammock between two flower stems, tiny pillow under head, afternoon sun"
+    refs:
+      - shop-generated/manual/page_9.png
+
+  - page: 110
+    scene: product-lifestyle
+    prompt: "An eBee at the beach applying sunscreen from the bottle, tiny sunglasses, sitting on a grain of sand with a petal parasol"
+    refs:
+      - shop-generated/manual/page_10.png
+
+  - page: 111
+    scene: product-lifestyle
+    prompt: "An eBee doing a yoga stretch pose on the honeycomb yoga mat, peaceful garden background, morning dew"
+    refs:
+      - shop-generated/manual/page_11_low-3.png
+
+  - page: 112
+    scene: product-lifestyle
+    prompt: "An eBee zipped into the flower petal sleeping bag under the stars, camping on a mushroom cap, tiny campfire nearby"
+    refs:
+      - shop-generated/manual/page_12.png
+
+  - page: 113
+    scene: product-lifestyle
+    prompt: "An eBee (black and yellow bee with large oval eyes, no mouth, semi-transparent wings, two antennas) holding a tiny pencil, writing in the hexagonal notebook on a leaf desk, viewed from the side so the open notebook pages face the eBee"
+    refs:
+      - shop-generated/manual/page_13.png
+
+  - page: 114
+    scene: product-lifestyle
+    prompt: "An eBee typing on the hexagonal mechanical keyboard seen from behind/over the shoulder, the keyboard and monitor face the eBee (away from the viewer), focused developer bee"
+    refs:
+      - shop-generated/manual/page_14.png
+
+  - page: 115
+    scene: product-lifestyle
+    prompt: "An eBee wearing the yellow raincoat flying through rain, water droplets bouncing off, puddles on leaves below"
+    refs:
+      - shop-generated/manual/page_15.png
+
+  - page: 116
+    scene: product-lifestyle
+    prompt: "An eBee drinking from the steel water bottle after a workout, perched on a flower petal gym, tiny sweatband"
+    refs:
+      - shop-generated/manual/page_16.png
+
+  - page: 117
+    scene: product-lifestyle
+    prompt: "An eBee doing a kickflip on the skateboard along a tree branch, dynamic action pose, leaves flying"
+    refs:
+      - shop-generated/manual/page_17.png
+
+  - page: 118
+    scene: product-lifestyle
+    prompt: "An eBee watering the tiny succulent in its hexagonal pot, on a miniature windowsill, cozy indoor scene"
+    refs:
+      - shop-generated/manual/page_18.png
+
+  - page: 119
+    scene: product-lifestyle
+    prompt: "An eBee (black round head, large oval eyes with blue undercurve, no mouth, two antennas, semi-transparent wings) sitting beside the glowing honeycomb lantern at night, reading a tiny book, warm campfire ambiance"
+    refs:
+      - shop-generated/manual/page_19_low-3.png
+
+  - page: 120
+    scene: product-lifestyle
+    prompt: "An eBee walking in the rain holding the striped umbrella, splashing through tiny puddles on a leaf path, cheerful rainy day"
+    refs:
+      - shop-generated/manual/page_20_low-3.png

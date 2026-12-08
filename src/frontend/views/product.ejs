@@ -1,0 +1,26 @@
+<section class="product-detail">
+  <div class="product-detail-images">
+    <img src="/images/products/<%= product.imageUrl[0] %>" alt="<%= product.name %>" class="product-img-main">
+    <% if (product.imageUrl.length > 1 && product.imageUrl[1] !== product.imageUrl[0]) { %>
+      <img src="/images/products/<%= product.imageUrl[1] %>" alt="<%= product.name %> - lifestyle" class="product-img-lifestyle">
+    <% } %>
+  </div>
+  <div class="product-detail-info">
+    <h1><%= product.name %></h1>
+    <p class="product-description"><%= product.description %></p>
+    <p class="product-price">🍯 <%= product.price.toFixed(2) %></p>
+    <div class="product-tags">
+      <% product.tag.forEach(tag => { %>
+        <span class="tag"><%= tag %></span>
+      <% }) %>
+    </div>
+    <div class="product-actions">
+      <form action="/cart" method="POST">
+        <input type="hidden" name="id" value="<%= product.id %>">
+        <input type="hidden" name="price" value="<%= product.price %>">
+        <button type="submit" class="btn btn-primary btn-large">Add to Cart</button>
+      </form>
+      <a href="/" class="btn btn-secondary">← Back to Products</a>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,86 @@
+<h2 class="confirmation-title">🐝 Order Confirmed!</h2>
+
+<div class="hive-negotiation">
+  <h3>Hive Treasury Authorization</h3>
+  <div class="negotiation-steps">
+    <div class="step step-1">
+      <span class="step-icon"><span class="spinner"></span><span class="checkmark">✅</span></span>
+      <span class="step-text">Contacting Hive Treasury...</span>
+    </div>
+    <div class="step step-2">
+      <span class="step-icon"><span class="spinner"></span><span class="checkmark">✅</span></span>
+      <span class="step-text">Presenting payment request to the Queen</span>
+    </div>
+    <div class="step step-3">
+      <span class="step-icon"><span class="spinner"></span><span class="checkmark">✅</span></span>
+      <span class="step-text">Queen's approval received!</span>
+    </div>
+  </div>
+
+  <div class="authorization-details">
+    <table class="auth-table">
+      <tr>
+        <td class="auth-label">Transaction ID</td>
+        <td class="auth-value"><code><%= transactionId %></code></td>
+      </tr>
+      <tr>
+        <td class="auth-label">Amount</td>
+        <td class="auth-value">🍯 <%= amount.toFixed(2) %></td>
+      </tr>
+      <tr>
+        <td class="auth-label">Currency</td>
+        <td class="auth-value">Honey</td>
+      </tr>
+      <tr>
+        <td class="auth-label">Status</td>
+        <td class="auth-value"><span class="badge badge-success">Authorized</span></td>
+      </tr>
+      <tr>
+        <td class="auth-label">Authorized by</td>
+        <td class="auth-value">👑 The Queen</td>
+      </tr>
+    </table>
+  </div>
+</div>
+
+<div class="confirmation-actions">
+  <a href="/orders" class="btn btn-primary">View My Orders</a>
+  <a href="/" class="btn btn-secondary">Continue Shopping</a>
+</div>
+
+<script>
+(function() {
+  const steps = document.querySelectorAll('.step');
+  const details = document.querySelector('.authorization-details');
+  const actions = document.querySelector('.confirmation-actions');
+  const title = document.querySelector('.confirmation-title');
+
+  title.style.opacity = '0';
+  title.style.transform = 'translateY(-10px)';
+  setTimeout(() => {
+    title.style.transition = 'opacity 0.4s, transform 0.4s';
+    title.style.opacity = '1';
+    title.style.transform = 'translateY(0)';
+  }, 200);
+
+  const delays = [800, 2000, 3200];
+  steps.forEach((step, i) => {
+    setTimeout(() => {
+      step.classList.add('visible');
+      // Show spinner briefly, then checkmark
+      setTimeout(() => {
+        step.classList.add('completed');
+      }, delays[i + 1] ? (delays[i + 1] - delays[i] - 200) : 600);
+    }, delays[i]);
+  });
+
+  // Reveal details after all steps
+  setTimeout(() => {
+    details.classList.add('visible');
+  }, 4000);
+
+  setTimeout(() => {
+    actions.classList.add('visible');
+  }, 4600);
+})();
+</script>

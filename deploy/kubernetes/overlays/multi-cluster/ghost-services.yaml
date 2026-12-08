@@ -1,0 +1,82 @@
+# Multi-cluster overlay: ghost services for databases
+# Apply on frontend clusters that need to reach databases on backend cluster
+# via Cilium Cluster Mesh global services.
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: catalogue-db
+  namespace: ebee-shop
+  annotations:
+    service.cilium.io/global: "true"
+spec:
+  type: ClusterIP
+  ports:
+    - port: 3306
+      targetPort: 3306
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: user-db
+  namespace: ebee-shop
+  annotations:
+    service.cilium.io/global: "true"
+spec:
+  type: ClusterIP
+  ports:
+    - port: 27017
+      targetPort: 27017
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: carts-db
+  namespace: ebee-shop
+  annotations:
+    service.cilium.io/global: "true"
+spec:
+  type: ClusterIP
+  ports:
+    - port: 27017
+      targetPort: 27017
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: orders-db
+  namespace: ebee-shop
+  annotations:
+    service.cilium.io/global: "true"
+spec:
+  type: ClusterIP
+  ports:
+    - port: 27017
+      targetPort: 27017
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: rabbitmq
+  namespace: ebee-shop
+  annotations:
+    service.cilium.io/global: "true"
+spec:
+  type: ClusterIP
+  ports:
+    - port: 5672
+      targetPort: 5672
+      name: amqp
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: payment
+  namespace: ebee-shop
+  annotations:
+    service.cilium.io/global: "true"
+spec:
+  type: ClusterIP
+  ports:
+    - port: 80
+      targetPort: 8080

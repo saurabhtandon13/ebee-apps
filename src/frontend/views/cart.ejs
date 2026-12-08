@@ -1,0 +1,89 @@
+<h2>Your Cart</h2>
+
+<% if (typeof addError !== 'undefined' && addError) { %>
+  <div class="alert alert-error">
+    <strong>🚫 Failed to add item to cart</strong>
+    <p><%= addError %></p>
+  </div>
+<% } %>
+
+<% if (typeof error !== 'undefined' && error) { %>
+  <div class="alert alert-error">
+    <strong>🚫 Payment Failed</strong>
+    <% if (error.code === 'IP not authorized') { %>
+      <p>The Hive Treasury rejected the payment: your cluster's IP address is not authorized.</p>
+      <p class="alert-detail">This means the payment service on GCP doesn't recognize the source IP of your EKS cluster. You need to configure Cilium's egress gateway to route traffic through the registered IP.</p>
+    <% } else if (error.code === 'Unknown session') { %>
+      <p>The Hive Treasury doesn't recognize this session.</p>
+      <p class="alert-detail">The SESSION_ID configured on the payment-hive proxy doesn't match any registered session on the GCP payment authority.</p>
+    <% } else { %>
+      <p><%= error.detail %></p>
+    <% } %>
+  </div>
+<% } %>
+
+<% if (items && items.length > 0) { %>
+  <table class="cart-table">
+    <thead>
+      <tr>
+        <th>Item</th>
+        <th>Qty</th>
+        <th>Price</th>
+        <th></th>
+      </tr>
+    </thead>
+    <tbody>
+      <% let total = 0; %>
+      <% items.forEach(item => { %>
+        <% total += item.quantity * item.unitPrice; %>
+        <tr>
+          <td class="cart-item-name">
+            <% if (item.imageUrl && item.imageUrl.length > 0) { %>
+              <img src="/images/products/<%= item.imageUrl[0] %>" alt="<%= item.name %>" class="cart-thumb">
+            <% } %>
+            <a href="/catalogue/<%= item.itemId %>"><%= item.name %></a>
+          </td>
+          <td class="cart-qty">
+            <form action="/cart/update" method="POST" style="display:inline">
+              <input type="hidden" name="itemId" value="<%= item.itemId %>">
+              <input type="hidden" name="quantity" value="<%= item.quantity - 1 %>">
+              <button type="submit" class="btn btn-qty">−</button>
+            </form>
+            <span class="qty-value"><%= item.quantity %></span>
+            <form action="/cart/update" method="POST" style="display:inline">
+              <input type="hidden" name="itemId" value="<%= item.itemId %>">
+              <input type="hidden" name="quantity" value="<%= item.quantity + 1 %>">
+              <button type="submit" class="btn btn-qty">+</button>
+            </form>
+          </td>
+          <td>🍯 <%= (item.unitPrice * item.quantity).toFixed(2) %></td>
+          <td>
+            <form action="/cart/delete" method="POST">
+              <input type="hidden" name="id" value="<%= item.itemId %>">
+              <button type="submit" class="btn btn-danger btn-small">Remove</button>
+            </form>
+          </td>
+        </tr>
+      <% }) %>
+    </tbody>
+    <tfoot>
+      <tr>
+        <td colspan="2"><strong>Total</strong></td>
+        <td><strong>🍯 <%= total.toFixed(2) %></strong></td>
+        <td></td>
+      </tr>
+    </tfoot>
+  </table>
+  <div class="cart-actions">
+    <a href="/" class="btn btn-secondary">← Continue Shopping</a>
+    <form action="/orders" method="POST" style="display:inline">
+      <button type="submit" class="btn btn-primary btn-large">Place Order</button>
+    </form>
+  </div>
+<% } else { %>
+  <div class="empty-state">
+    <div class="empty-icon">🛒</div>
+    <p>Your cart is empty. Go find some buzzing deals!</p>
+    <a href="/" class="btn btn-primary">Browse Products</a>
+  </div>
+<% } %>

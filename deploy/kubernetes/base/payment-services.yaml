@@ -1,0 +1,58 @@
+# eBee Shop — Payment Infrastructure
+# Deployment: payment-hive (our Node proxy / Hive Treasury branding)
+# Service:    payment (weaveworks-compatible name + port so the `orders`
+#             service's hard-coded `http://payment` URL works without changes)
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: payment-hive
+  namespace: ebee-shop
+  labels:
+    app: payment-hive
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: payment-hive
+  template:
+    metadata:
+      labels:
+        app: payment-hive
+    spec:
+      containers:
+        - name: payment-hive
+          image: ghcr.io/isovalent/ebee-shop/payment-hive@sha256:a4c43771710c6c5c518611b9e68418ccb92bae90b3bc6227f3e0539c814ae47e
+          ports:
+            - containerPort: 8080
+          env:
+            - name: PORT
+              value: "8080"
+            - name: GCP_PAYMENT_URL
+              value: "https://ebee-shop-payment-hive.labs-funcs.isovalent.tech"
+            # SESSION_ID identifies which Hive this proxy speaks for. It is
+            # passed to the GCP payment authority as the X-Session header on
+            # every authorisation call. Overlays should patch this per cluster.
+            - name: SESSION_ID
+              value: "unknown"
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: 8080
+            initialDelaySeconds: 5
+            periodSeconds: 5
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: payment
+  namespace: ebee-shop
+  labels:
+    app: payment-hive
+spec:
+  selector:
+    app: payment-hive
+  ports:
+    - port: 80
+      targetPort: 8080
+      name: http

@@ -1,0 +1,119 @@
+services:
+  # ─── Custom eBee Shop Frontend ───────────────────────────────────
+  front-end:
+    build: ../../src/frontend
+    ports:
+      - "8079:8079"
+    environment:
+      - CATALOGUE_URL=http://catalogue
+      - USER_URL=http://user
+      - CARTS_URL=http://carts
+      - ORDERS_URL=http://orders
+      - PROMOTIONS_URL=http://localhost:8080/deals
+    depends_on:
+      - catalogue
+      - user
+      - carts
+      - orders
+
+  # ─── Hive Treasury Payment Proxy (forwards to the GCP payment authority) ──
+  # Exposed under the alias `payment` so the weaveworks `orders` service's
+  # hard-coded http://payment URL resolves to this proxy.
+  payment-hive:
+    build: ../../src/payment-hive
+    environment:
+      - PORT=80
+      - GCP_PAYMENT_URL=https://ebee-shop-payment-hive.labs-funcs.isovalent.tech
+      - SESSION_ID=local-dev
+    networks:
+      default:
+        aliases:
+          - payment
+
+  # ─── Custom Catalogue DB (seeded with products + images) ─────────
+  catalogue-db:
+    build: ../../src/catalogue-db
+    environment:
+      - MYSQL_ROOT_PASSWORD=fake_password
+      - MYSQL_DATABASE=socksdb
+      - MYSQL_ALLOW_EMPTY_PASSWORD=true
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  # ─── Custom Catalogue Service (serves from DB including images) ──
+  catalogue:
+    build: ../../src/catalogue
+    environment:
+      - MYSQL_DB_HOST=catalogue-db
+      - MYSQL_DB_PORT=3306
+      - MYSQL_DB_USER=catalogue_user
+      - MYSQL_DB_PASSWORD=default_password
+      - MYSQL_DB_DATABASE=socksdb
+    depends_on:
+      catalogue-db:
+        condition: service_healthy
+
+  user:
+    image: weaveworksdemos/user:0.4.7
+    platform: linux/amd64
+    environment:
+      - MONGO_HOST=user-db:27017
+    depends_on:
+      - user-db
+
+  user-db:
+    image: mongo:4.4
+
+  carts:
+    image: weaveworksdemos/carts:0.4.8
+    platform: linux/amd64
+    environment:
+      - JAVA_OPTS=-Xms64m -Xmx128m -XX:+UseG1GC -Djava.security.egd=file:/dev/urandom -Dspring.zipkin.enabled=false
+    depends_on:
+      - carts-db
+
+  carts-db:
+    image: mongo:4.4
+
+  orders:
+    image: weaveworksdemos/orders:0.4.7
+    platform: linux/amd64
+    environment:
+      - JAVA_OPTS=-Xms64m -Xmx128m -XX:+UseG1GC -Djava.security.egd=file:/dev/urandom -Dspring.zipkin.enabled=false
+    depends_on:
+      - orders-db
+      - shipping
+      - payment-hive
+
+  orders-db:
+    image: mongo:4.4
+
+  shipping:
+    image: weaveworksdemos/shipping:0.4.8
+    platform: linux/amd64
+    environment:
+      - JAVA_OPTS=-Xms64m -Xmx128m -XX:+UseG1GC -Djava.security.egd=file:/dev/urandom -Dspring.zipkin.enabled=false
+    depends_on:
+      - rabbitmq
+
+  queue-master:
+    image: weaveworksdemos/queue-master:0.3.1
+    platform: linux/amd64
+    environment:
+      - JAVA_OPTS=-Xms64m -Xmx128m -XX:+UseG1GC -Djava.security.egd=file:/dev/urandom -Dspring.zipkin.enabled=false
+    depends_on:
+      - rabbitmq
+
+  rabbitmq:
+    image: rabbitmq:3-management
+    ports:
+      - "15672:15672"  # Management UI (optional, for debugging)
+
+  # ─── Buzz Promotions (marketing deals service) ───────────────────
+  buzz-promotions:
+    build: ../../src/buzz-promotions
+    ports:
+      - "8080:8080"

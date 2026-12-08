@@ -1,0 +1,173 @@
+[
+  {
+    "id": "ebee-001",
+    "name": "Hexagonal Honey Jar",
+    "description": "Tiny hexagonal honey jar with a cork stopper and hexagonal label featuring the eBee logo. Golden liquid inside, miniature bee-sized jar.",
+    "price": 14.99,
+    "count": 150,
+    "imageUrl": ["product_1.png", "product_1_lifestyle.png"],
+    "tag": ["food", "home"]
+  },
+  {
+    "id": "ebee-002",
+    "name": "Aviator Goggles",
+    "description": "Bee-sized aviator goggles with amber-tinted lenses and adjustable elastic strap. Sleek and sporty with a small eBee logo tag.",
+    "price": 19.99,
+    "count": 120,
+    "imageUrl": ["product_2.png", "product_2_lifestyle.png"],
+    "tag": ["accessories", "outdoor"]
+  },
+  {
+    "id": "ebee-003",
+    "name": "Explorer Backpack",
+    "description": "Miniature bee backpack in bright orange with tiny buckles and an eBee logo patch on the front pocket. Designed to strap between wings.",
+    "price": 24.99,
+    "count": 85,
+    "imageUrl": ["product_3.png", "product_3_lifestyle.png"],
+    "tag": ["accessories", "outdoor"]
+  },
+  {
+    "id": "ebee-004",
+    "name": "Pollen Baskets Set",
+    "description": "Set of pollen collecting baskets in three sizes (small/medium/large), woven from golden fiber. Stackable with eBee logo labels.",
+    "price": 29.99,
+    "count": 60,
+    "imageUrl": ["product_4.png", "product_4_lifestyle.png"],
+    "tag": ["tools", "outdoor"]
+  },
+  {
+    "id": "ebee-006",
+    "name": "Knitted Scarf",
+    "description": "Cozy knitted scarf in purple and gold stripes with a woven label showing the eBee logo. Perfect for cold mornings on a flower petal.",
+    "price": 22.99,
+    "count": 90,
+    "imageUrl": ["product_6.png", "product_6_lifestyle.png"],
+    "tag": ["apparel", "ebpf"]
+  },
+  {
+    "id": "ebee-007",
+    "name": "Hexagonal Mug",
+    "description": "Hexagonal ceramic mug with yellow rim and handle, white body with the eBee logo on one side and kubectl get honey on the other. Bee-sized.",
+    "price": 18.99,
+    "count": 115,
+    "imageUrl": ["product_7.png", "product_7_lifestyle.png"],
+    "tag": ["home", "ebpf"]
+  },
+  {
+    "id": "ebee-008",
+    "name": "Engineer Tool Belt",
+    "description": "Miniature tool belt with tiny wrenches, a soldering iron, and a multimeter. Sized for a bee engineer with eBee logo brand patch.",
+    "price": 34.99,
+    "count": 45,
+    "imageUrl": ["product_8.png", "product_8_lifestyle.png"],
+    "tag": ["tools", "tech"]
+  },
+  {
+    "id": "ebee-009",
+    "name": "Silk Hammock",
+    "description": "Bee-sized hammock made of fine silk threads, attachable between two flower stems. Comes with a tiny light blue pillow with eBee logo.",
+    "price": 27.99,
+    "count": 70,
+    "imageUrl": ["product_9.png", "product_9_lifestyle.png"],
+    "tag": ["home", "outdoor"]
+  },
+  {
+    "id": "ebee-010",
+    "name": "Propolis Sunscreen",
+    "description": "Propolis-based sunscreen in a tiny squeeze bottle with flower cap. eBee logo on the label. Essential for sunny foraging days.",
+    "price": 12.99,
+    "count": 200,
+    "imageUrl": ["product_10.png", "product_10_lifestyle.png"],
+    "tag": ["accessories", "outdoor"]
+  },
+  {
+    "id": "ebee-011",
+    "name": "Honeycomb Yoga Mat",
+    "description": "Bee-sized yoga mat with honeycomb texture pattern in golden yellow. Comes with a carrying strap and eBee logo tag.",
+    "price": 16.99,
+    "count": 100,
+    "imageUrl": ["product_11.png", "product_11_lifestyle.png"],
+    "tag": ["sport", "home"]
+  },
+  {
+    "id": "ebee-012",
+    "name": "Petal Sleeping Bag",
+    "description": "Miniature sleeping bag shaped like a flower petal in soft pink and purple fabric. Tiny zipper with eBee logo label.",
+    "price": 32.99,
+    "count": 55,
+    "imageUrl": ["product_12.png", "product_12_lifestyle.png"],
+    "tag": ["outdoor", "home"]
+  },
+  {
+    "id": "ebee-013",
+    "name": "Hex Notebooks Set",
+    "description": "Set of three bee-sized notebooks with hexagonal covers in yellow, orange, and black. Spiral-bound with eBee logo on each.",
+    "price": 11.99,
+    "count": 180,
+    "imageUrl": ["product_13.png", "product_13_lifestyle.png"],
+    "tag": ["stationery", "ebpf"]
+  },
+  {
+    "id": "ebee-014",
+    "name": "Hex Keyboard",
+    "description": "Bee-sized mechanical keyboard with hexagonal keycaps in yellow and black. USB-C cable with eBee logo on the space bar keycap.",
+    "price": 44.99,
+    "count": 40,
+    "imageUrl": ["product_14.png", "product_14_lifestyle.png"],
+    "tag": ["tech", "ebpf"]
+  },
+  {
+    "id": "ebee-015",
+    "name": "Transparent Raincoat",
+    "description": "Tiny bee raincoat in transparent yellow with hood and snap buttons. Waterproof and wing-compatible with eBee logo chest patch.",
+    "price": 19.99,
+    "count": 130,
+    "imageUrl": ["product_15.png", "product_15_lifestyle.png"],
+    "tag": ["apparel", "outdoor"]
+  },
+  {
+    "id": "ebee-016",
+    "name": "Steel Water Bottle",
+    "description": "Miniature water bottle in brushed steel with hexagonal cap and carabiner clip. eBee logo on the front.",
+    "price": 15.99,
+    "count": 160,
+    "imageUrl": ["product_16.png", "product_16_lifestyle.png"],
+    "tag": ["accessories", "sport"]
+  },
+  {
+    "id": "ebee-017",
+    "name": "Honeycomb Skateboard",
+    "description": "Bee-sized skateboard with honeycomb grip tape and yellow wheels. Underside features the eBee logo.",
+    "price": 21.99,
+    "count": 75,
+    "imageUrl": ["product_17.png", "product_17_lifestyle.png"],
+    "tag": ["sport", "outdoor"]
+  },
+  {
+    "id": "ebee-018",
+    "name": "Hex Succulent Pot",
+    "description": "Tiny potted succulent in a hexagonal yellow ceramic pot with the eBee logo. Miniature bee-scale desk plant.",
+    "price": 13.99,
+    "count": 140,
+    "imageUrl": ["product_18.png", "product_18_lifestyle.png"],
+    "tag": ["home", "ebpf"]
+  },
+  {
+    "id": "ebee-019",
+    "name": "Camping Lantern",
+    "description": "Bee-sized camping lantern shaped like a honeycomb cell with warm yellow LED glow. eBee logo on the base.",
+    "price": 17.99,
+    "count": 95,
+    "imageUrl": ["product_19.png", "product_19_lifestyle.png"],
+    "tag": ["outdoor", "home"]
+  },
+  {
+    "id": "ebee-020",
+    "name": "Striped Umbrella",
+    "description": "Miniature bee umbrella with yellow and black striped canopy and curved wooden handle. Compact folding design with eBee logo strap tag.",
+    "price": 16.99,
+    "count": 110,
+    "imageUrl": ["product_20.png", "product_20_lifestyle.png"],
+    "tag": ["apparel", "outdoor"]
+  }
+]

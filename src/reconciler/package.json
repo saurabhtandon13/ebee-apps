@@ -1,0 +1,13 @@
+{
+  "name": "catalogue-reconciler",
+  "version": "1.0.0",
+  "description": "eBee Shop catalogue reconciler - syncs products from GCP supplier to local DB",
+  "main": "reconciler.js",
+  "scripts": {
+    "start": "node reconciler.js"
+  },
+  "dependencies": {
+    "axios": "^1.6.0",
+    "mysql2": "^3.6.0"
+  }
+}

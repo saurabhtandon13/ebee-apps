@@ -1,0 +1,12 @@
+{
+  "name": "buzz-promotions",
+  "version": "1.0.0",
+  "description": "eBee Shop promotional deals microservice for cross-namespace Gateway API demos",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.18.2"
+  }
+}

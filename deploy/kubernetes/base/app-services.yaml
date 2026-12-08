@@ -1,0 +1,302 @@
+# eBee Shop — Application Services
+# These run on the "frontend" cluster(s) in multi-cluster setups.
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: front-end
+  namespace: ebee-shop
+  labels:
+    app: front-end
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: front-end
+  template:
+    metadata:
+      labels:
+        app: front-end
+    spec:
+      containers:
+        - name: front-end
+          image: ghcr.io/isovalent/ebee-shop/front-end@sha256:83f996e82e45b8a88c6726032b1f2a59fba77b62a80d389617765280e5a70b9c
+          ports:
+            - containerPort: 8079
+          env:
+            - name: CATALOGUE_URL
+              value: http://catalogue
+            - name: USER_URL
+              value: http://user
+            - name: CARTS_URL
+              value: http://carts
+            - name: ORDERS_URL
+              value: http://orders
+            - name: REGION
+              value: unknown
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: 8079
+            initialDelaySeconds: 5
+            periodSeconds: 5
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: front-end
+  namespace: ebee-shop
+  labels:
+    app: front-end
+spec:
+  selector:
+    app: front-end
+  ports:
+    - port: 80
+      targetPort: 8079
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: catalogue
+  namespace: ebee-shop
+  labels:
+    app: catalogue
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: catalogue
+  template:
+    metadata:
+      labels:
+        app: catalogue
+    spec:
+      containers:
+        - name: catalogue
+          image: weaveworksdemos/catalogue:0.3.5
+          ports:
+            - containerPort: 80
+          env:
+            - name: MYSQL_DB_HOST
+              value: catalogue-db
+            - name: MYSQL_DB_PORT
+              value: "3306"
+            - name: MYSQL_DB_USER
+              value: root
+            - name: MYSQL_DB_PASSWORD
+              value: fake_password
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: catalogue
+  namespace: ebee-shop
+  labels:
+    app: catalogue
+spec:
+  selector:
+    app: catalogue
+  ports:
+    - port: 80
+      targetPort: 80
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: user
+  namespace: ebee-shop
+  labels:
+    app: user
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: user
+  template:
+    metadata:
+      labels:
+        app: user
+    spec:
+      containers:
+        - name: user
+          image: weaveworksdemos/user:0.4.7
+          ports:
+            - containerPort: 80
+          env:
+            - name: MONGO_HOST
+              value: user-db:27017
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: user
+  namespace: ebee-shop
+  labels:
+    app: user
+spec:
+  selector:
+    app: user
+  ports:
+    - port: 80
+      targetPort: 80
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: carts
+  namespace: ebee-shop
+  labels:
+    app: carts
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: carts
+  template:
+    metadata:
+      labels:
+        app: carts
+    spec:
+      containers:
+        - name: carts
+          image: weaveworksdemos/carts:0.4.8
+          ports:
+            - containerPort: 80
+          env:
+            - name: JAVA_OPTS
+              value: "-Xms64m -Xmx128m -XX:+UseG1GC -Djava.security.egd=file:/dev/urandom -Dspring.zipkin.enabled=false"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: carts
+  namespace: ebee-shop
+  labels:
+    app: carts
+spec:
+  selector:
+    app: carts
+  ports:
+    - port: 80
+      targetPort: 80
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: orders
+  namespace: ebee-shop
+  labels:
+    app: orders
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: orders
+  template:
+    metadata:
+      labels:
+        app: orders
+    spec:
+      containers:
+        - name: orders
+          image: weaveworksdemos/orders:0.4.7
+          ports:
+            - containerPort: 80
+          env:
+            - name: JAVA_OPTS
+              value: "-Xms64m -Xmx128m -XX:+UseG1GC -Djava.security.egd=file:/dev/urandom -Dspring.zipkin.enabled=false"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: orders
+  namespace: ebee-shop
+  labels:
+    app: orders
+spec:
+  selector:
+    app: orders
+  ports:
+    - port: 80
+      targetPort: 80
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: shipping
+  namespace: ebee-shop
+  labels:
+    app: shipping
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: shipping
+  template:
+    metadata:
+      labels:
+        app: shipping
+    spec:
+      containers:
+        - name: shipping
+          image: weaveworksdemos/shipping:0.4.8
+          ports:
+            - containerPort: 80
+          env:
+            - name: JAVA_OPTS
+              value: "-Xms64m -Xmx128m -XX:+UseG1GC -Djava.security.egd=file:/dev/urandom -Dspring.zipkin.enabled=false"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: shipping
+  namespace: ebee-shop
+  labels:
+    app: shipping
+spec:
+  selector:
+    app: shipping
+  ports:
+    - port: 80
+      targetPort: 80
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: queue-master
+  namespace: ebee-shop
+  labels:
+    app: queue-master
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: queue-master
+  template:
+    metadata:
+      labels:
+        app: queue-master
+    spec:
+      containers:
+        - name: queue-master
+          image: weaveworksdemos/queue-master:0.3.1
+          ports:
+            - containerPort: 80
+          env:
+            - name: JAVA_OPTS
+              value: "-Xms64m -Xmx128m -XX:+UseG1GC -Djava.security.egd=file:/dev/urandom -Dspring.zipkin.enabled=false"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: queue-master
+  namespace: ebee-shop
+  labels:
+    app: queue-master
+spec:
+  selector:
+    app: queue-master
+  ports:
+    - port: 80
+      targetPort: 80

@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>eBee Shop</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <header class="header">
+    <nav class="nav">
+      <a href="/" class="logo">
+        <span class="logo-icon">🐝</span>
+        <span class="logo-text">eBee Shop</span>
+      </a>
+      <span class="region-badge" title="<%= region %>"><%= region === 'EU' ? '🇪🇺' : region === 'US' ? '🇺🇸' : '🌍' %> <%= region %></span>
+      <ul class="nav-links">
+        <li><a href="/" class="<%= page === 'home' ? 'active' : '' %>">Products</a></li>
+        <li><a href="/cart" class="<%= page === 'cart' ? 'active' : '' %>">Cart</a></li>
+        <li><a href="/orders" class="<%= page === 'orders' ? 'active' : '' %>">Orders</a></li>
+      </ul>
+    </nav>
+  </header>
+  <main class="main">
+    <%- body %>
+  </main>
+  <footer class="footer">
+    <p>🐝 eBee Shop &mdash; Powered by microservices, connected by Cilium</p>
+  </footer>
+</body>
+</html>

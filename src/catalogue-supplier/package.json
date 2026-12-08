@@ -1,0 +1,12 @@
+{
+  "name": "catalogue-supplier",
+  "version": "1.0.0",
+  "description": "eBee Shop external supplier API (runs on GCP)",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.18.2"
+  }
+}
