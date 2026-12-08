@@ -1,0 +1,23 @@
+apiVersion: cilium.io/v2
+kind: CiliumNetworkPolicy
+metadata:
+  name: http-ingress-visibility
+  namespace: ebee-shop
+spec:
+  endpointSelector:
+    matchLabels:
+      app: catalogue
+  # Visibility only: send HTTP through Cilium's proxy so Hubble records request
+  # details, while the empty HTTP rule continues to allow every request.
+  enableDefaultDeny:
+    ingress: false
+  ingress:
+  - fromEndpoints:
+    - {}
+    toPorts:
+    - ports:
+      - port: "80"
+        protocol: TCP
+      rules:
+        http:
+        - {}

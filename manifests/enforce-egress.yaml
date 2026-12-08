@@ -1,0 +1,36 @@
+apiVersion: cilium.io/v2
+kind: CiliumNetworkPolicy
+metadata:
+  name: shop-traffic-egress
+  namespace: ebee-shop
+spec:
+  endpointSelector:
+    matchLabels:
+      app: shop-traffic
+  # Enforcement: there is no enableDefaultDeny override here, so adding egress
+  # rules switches shop-traffic to default-deny egress. Only the endpoints below
+  # are allowed. The unexpected example.com call is not in the allow list, so
+  # Cilium drops it while api.github.com keeps working.
+  egress:
+  - toFQDNs:
+    - matchName: api.github.com
+    toPorts:
+    - ports:
+      - port: "80"
+        protocol: TCP
+      - port: "443"
+        protocol: TCP
+  - toEndpoints:
+    - matchLabels:
+        k8s:io.kubernetes.pod.namespace: kube-system
+        k8s:k8s-app: kube-dns
+    toPorts:
+    - ports:
+      - port: "53"
+        protocol: ANY
+      rules:
+        dns:
+        - matchPattern: "*"
+  - toEndpoints:
+    - matchLabels:
+        io.kubernetes.pod.namespace: ebee-shop

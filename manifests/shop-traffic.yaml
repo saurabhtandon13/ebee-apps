@@ -1,0 +1,57 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: shop-traffic
+  namespace: ebee-shop
+  labels:
+    app: shop-traffic
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: shop-traffic
+  template:
+    metadata:
+      labels:
+        app: shop-traffic
+    spec:
+      containers:
+      - name: curl
+        image: curlimages/curl:8.10.1@sha256:d9b4541e214bcd85196d6e92e2753ac6d0ea699f0af5741f8c6cccbfcf00ef4b
+        command:
+        - sh
+        - -c
+        - |
+          cookie_jar=/tmp/shop-cookies.txt
+
+          shop_request() {
+            curl -sS --max-time 3 -b "$cookie_jar" -c "$cookie_jar" -o /dev/null "$1" || true
+          }
+
+          iteration=0
+
+          while true; do
+            iteration=$((iteration + 1))
+
+            # Drive the shop through its frontend so most dependencies appear as
+            # natural service-to-service traffic rather than direct probe noise.
+            shop_request http://front-end/
+            shop_request http://front-end/cart
+            shop_request http://front-end/orders
+
+            # Keep focused probes for the DNS, HTTP, and Timescape exercises.
+            if [ $((iteration % 2)) -eq 0 ]; then
+              shop_request http://catalogue/catalogue
+              shop_request http://api.github.com/
+              # Unexpected third-party call. Visible during the DNS and HTTP
+              # visibility challenges, then dropped once egress is enforced.
+              shop_request http://example.com/
+            fi
+
+            if [ $((iteration % 4)) -eq 0 ]; then
+              shop_request http://catalogue/catalogue/missing
+              shop_request http://catalogue/catalogue/unavailable
+            fi
+
+            sleep 8
+          done
